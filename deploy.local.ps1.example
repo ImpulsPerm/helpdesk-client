@@ -1,0 +1,16 @@
+# Copy this file to deploy.local.ps1 (gitignored) and fill in your server & project values
+
+# Server connection
+$ServerHost = "192.168.1.10"
+$Port = 22
+$User = "appuser"
+$Password = ""
+# $SudoPassword = ""  # Optional: only if sudo password differs from SSH password
+
+# Web server & app settings
+$ServiceName = "nginx"  # Systemd service to reload (leave empty to skip reload)
+$RemoteDir = "/dir/..."
+$FileOwner = "" # Optional: owner for deployed static files (e.g. www-data or nginx)
+$HealthUrl = "https://url_for_check/"
+# $HealthHost = "127.0.0.1" # Optional: Host header when HealthUrl uses 127.0.0.1
+$HealthPort = 443                               # Optional: leave 0 to check only systemd status
